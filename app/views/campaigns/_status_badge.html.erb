@@ -1,0 +1,2 @@
+<% styles = { "pending" => "bg-gray-100 text-gray-600", "scheduled" => "bg-amber-100 text-amber-700", "processing" => "bg-blue-100 text-blue-700", "completed" => "bg-green-100 text-green-700" } %>
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= styles.fetch(status, "bg-gray-100 text-gray-600") %>"><%= status %></span>

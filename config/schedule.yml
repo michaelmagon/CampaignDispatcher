@@ -1,0 +1,6 @@
+# Recurring Sidekiq jobs, loaded by config/initializers/sidekiq.rb.
+dispatch_due_campaigns:
+  cron: "* * * * *" # every minute
+  class: "DispatchDueCampaignsJob"
+  queue: default
+  description: "Dispatch campaigns whose scheduled_at has passed"

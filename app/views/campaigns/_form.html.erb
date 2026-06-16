@@ -1,0 +1,25 @@
+<%= form_with model: campaign do |form| %>
+  <% if campaign.errors.any? %>
+    <div class="mb-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">
+      <%= pluralize(campaign.errors.count, "error") %> prevented this campaign from being saved:
+      <ul class="mt-1 list-inside list-disc">
+        <% campaign.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= form.label :title, class: "mb-1 block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :title, placeholder: "Spring promo", class: "block w-full rounded-md border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-gray-900 focus:ring-gray-900" %>
+  </div>
+
+  <div class="mb-5">
+    <%= form.label :recipients_list, "Recipients", class: "mb-1 block text-sm font-medium text-gray-700" %>
+    <%= form.text_area :recipients_list, rows: 6, placeholder: "Ada Lovelace, ada@example.com&#10;Alan Turing, +44 20 7946 0958", class: "block w-full rounded-md border-gray-300 px-3 py-2 font-mono text-sm shadow-sm focus:border-gray-900 focus:ring-gray-900" %>
+    <p class="mt-1 text-xs text-gray-400">One recipient per line, formatted as <code>name, contact</code>.</p>
+  </div>
+
+  <%= form.submit "Create campaign", class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-700 cursor-pointer" %>
+<% end %>

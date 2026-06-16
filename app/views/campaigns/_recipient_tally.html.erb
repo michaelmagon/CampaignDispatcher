@@ -1,0 +1,11 @@
+<div class="flex items-center gap-3 text-xs text-gray-500">
+  <span class="flex items-center gap-1">
+    <span class="h-2 w-2 cursor-help rounded-full bg-green-500" title="Sent"></span><%= tally["sent"].to_i %>
+  </span>
+  <span class="flex items-center gap-1">
+    <span class="h-2 w-2 cursor-help rounded-full bg-red-500" title="Failed"></span><%= tally["failed"].to_i %>
+  </span>
+  <span class="flex items-center gap-1">
+    <span class="h-2 w-2 cursor-help rounded-full bg-gray-300" title="Queued"></span><%= tally["queued"].to_i %>
+  </span>
+</div>

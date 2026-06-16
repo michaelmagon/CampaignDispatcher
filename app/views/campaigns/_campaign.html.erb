@@ -1,0 +1,9 @@
+<% tally = campaign.recipients.group(:status).count %>
+<li id="<%= dom_id(campaign) %>" class="flex items-center justify-between px-4 py-3">
+  <div class="space-y-1.5">
+    <%= link_to campaign.title, campaign, class: "text-sm font-medium text-gray-900 hover:underline" %>
+    <p class="text-xs text-gray-400"><%= pluralize(tally.values.sum, "recipient") %> · <%= campaign.created_at.strftime("%b %-d, %Y") %></p>
+    <%= render "campaigns/recipient_tally", tally: tally %>
+  </div>
+  <%= render "campaigns/status_badge", status: campaign.display_status %>
+</li>

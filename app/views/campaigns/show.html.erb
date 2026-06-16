@@ -1,0 +1,66 @@
+<%= turbo_stream_from @campaign %>
+
+<div class="mx-auto max-w-3xl">
+  <%= link_to "← Campaigns", root_path, class: "text-sm text-gray-400 hover:text-gray-600" %>
+
+  <div data-controller="send-options" data-action="click@window->send-options#closeOnOutsideClick">
+    <header class="mb-8 mt-2 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <h1 class="text-2xl font-semibold tracking-tight text-gray-900"><%= @campaign.title %></h1>
+        <%= render "status", campaign: @campaign %>
+      </div>
+      <div class="flex items-center gap-2">
+        <% if @campaign.pending? && !@campaign.scheduled_at? %>
+          <div class="relative" id="<%= dom_id(@campaign, :send_options) %>">
+            <%= button_tag "Send campaign", type: "button", data: { action: "send-options#toggle" },
+                  class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-700 cursor-pointer" %>
+            <div data-send-options-target="menu" class="hidden absolute right-0 z-10 mt-1 w-48 overflow-hidden rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+              <span >
+                <%= button_to "Send now", campaign_dispatch_path(@campaign),
+                      data: { turbo_submits_with: "Sending…" },
+                      class: "block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 cursor-pointer" %>
+              </span>
+              <%= button_tag "Schedule for later", type: "button", data: { action: "send-options#scheduleLater" },
+                    class: "block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 cursor-pointer" %>
+            </div>
+          </div>
+        <% end %>
+        <%= button_to "Reset", campaign_reset_path(@campaign),
+              class: "inline-flex items-center rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 cursor-pointer",
+              data: { turbo_confirm: "Reset \"#{@campaign.title}\"? All recipients go back to queued and the campaign returns to pending." } %>
+        <%= button_to "Delete", @campaign,
+              method: :delete,
+              class: "inline-flex items-center rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-red-600 shadow-sm hover:bg-red-50 cursor-pointer",
+              data: { turbo_confirm: "Delete \"#{@campaign.title}\"? This also permanently deletes its #{pluralize(@campaign.recipients.size, "recipient")}." } %>
+      </div>
+    </header>
+
+    <div data-send-options-target="schedule" class="<%= "hidden" unless @campaign.scheduled_at? %>">
+      <%= render "schedule", campaign: @campaign %>
+    </div>
+  </div>
+
+  <div class="mb-8">
+    <%# Inner content is the Turbo Frame's loading placeholder, shown until src loads. %>
+    <%= turbo_frame_tag dom_id(@campaign, :progress), src: campaign_progress_path(@campaign) do %>
+      <div class="rounded-xl border border-gray-200 bg-white p-4">
+        <div class="mb-2 flex items-center justify-between text-sm">
+          <span class="font-medium text-gray-400">Loading progress…</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+          <div class="h-full w-1/4 animate-pulse rounded-full bg-gray-200"></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 class="mb-3 text-sm font-medium text-gray-900">Recipients (<%= @pagy.count %>)</h2>
+  <% if @recipients.any? %>
+    <ul class="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+      <%= render @recipients %>
+    </ul>
+    <%= render "shared/pagination", pagy: @pagy %>
+  <% else %>
+    <p class="rounded-xl border border-dashed border-gray-200 px-4 py-8 text-center text-sm text-gray-400">No recipients.</p>
+  <% end %>
+</div>

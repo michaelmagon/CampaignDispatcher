@@ -1,0 +1,14 @@
+<% tally = campaign.recipients.group(:status).count %>
+<% total = tally.values.sum %>
+<% sent = tally["sent"].to_i %>
+<% percent = total.zero? ? 0 : (sent.to_f / total * 100).round %>
+
+<div class="rounded-xl border border-gray-200 bg-white p-4">
+  <div class="mb-2 flex items-center justify-between text-sm">
+    <span class="font-medium text-gray-900">Sent <%= sent %> of <%= total %></span>
+    <span class="text-gray-400"><%= percent %>%</span>
+  </div>
+  <div class="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+    <div class="h-full rounded-full bg-gray-900 transition-all" style="width: <%= percent %>%"></div>
+  </div>
+</div>

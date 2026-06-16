@@ -1,0 +1,27 @@
+<% if campaign.pending? %>
+  <div class="mb-8 rounded-xl border border-gray-200 bg-white p-4">
+    <% if campaign.scheduled_at? %>
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-gray-700">
+          Scheduled to send
+          <span class="font-medium text-gray-900"><%= campaign.scheduled_at.strftime("%b %-d, %Y at %-l:%M %p") %></span>
+        </p>
+        <div id="<%= dom_id(campaign, :schedule_actions) %>" class="flex items-center gap-2">
+          <%= button_to "Send now", campaign_dispatch_path(campaign),
+                data: { turbo_submits_with: "Sending…" },
+                class: "inline-flex items-center rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-gray-700 cursor-pointer" %>
+          <%= button_to "Cancel schedule", campaign_schedule_path(campaign), method: :delete,
+                class: "inline-flex items-center rounded-md border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer" %>
+        </div>
+      </div>
+    <% else %>
+      <%= form_with model: campaign, url: campaign_schedule_path(campaign), method: :post, class: "flex items-end gap-3" do |form| %>
+        <div>
+          <%= form.label :scheduled_at, "Schedule send", class: "mb-1 block text-sm font-medium text-gray-700" %>
+          <%= form.datetime_field :scheduled_at, class: "rounded-md border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-gray-900 focus:ring-gray-900" %>
+        </div>
+        <%= form.submit "Schedule", class: "inline-flex items-center rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 cursor-pointer" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
